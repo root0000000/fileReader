@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <input type="file" id="textfile">
+    <script>
+        const file = document.getElementById('textfile')
+        file.addEventListener('change', function (event) {
+            const myfile = event.target.files[0];
+
+            if (file) {
+                console.log("name: " + myfile.name);
+                console.log("type: " + myfile.type);
+                console.log("size: " + myfile.size);
+
+                const fileReader = new FileReader();
+
+                fileReader.onloadstart = function () {
+                    console.log('onloadstart: ' + fileReader.readyState);
+                }
+
+                fileReader.onprogress = function () {
+                    console.log('onprogress: ' + fileReader.readyState);
+                }
+
+                fileReader.onloadend = function () {
+                    const filenum = new Uint8Array(fileReader.result);
+                    const fileforPC = Array.from(filenum).map(function (x) {
+                        let PCcode = x.toString(2).padStart(8, 0);
+
+                        return PCcode
+                    })
+                    console.log(fileforPC.join(' '));
+                }
+
+                fileReader.readAsArrayBuffer(myfile);
+            }
+        });
+    </script>
+</body>
+
+</html>
